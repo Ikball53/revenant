@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="classic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revenant — Music Player</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffaa00'/%3E%3Cpath d='M4 4h8v8H4z' fill='none' stroke='%231a1a1a' stroke-width='1.5'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="logo">REVENANT</h1>
+      <div class="header-controls">
+        <div class="skin-picker">
+          <button data-action="skin" data-skin="classic" class="skin-btn" title="Classic">Classic</button>
+          <button data-action="skin" data-skin="crypt" class="skin-btn" title="Crypt">Crypt</button>
+          <button data-action="skin" data-skin="midnight" class="skin-btn" title="Midnight">Midnight</button>
+        </div>
+        <div class="viz-mode-picker">
+          <button data-action="viz-mode" data-mode="bars" class="mode-btn active" title="Bars">Bars</button>
+          <button data-action="viz-mode" data-mode="wave" class="mode-btn" title="Wave">Wave</button>
+          <button data-action="viz-mode" data-mode="circle" class="mode-btn" title="Circle">Circle</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="visualizer-container">
+      <canvas id="viz" width="600" height="200"></canvas>
+    </div>
+
+    <div class="transport">
+      <div class="transport-controls">
+        <button data-action="prev" class="transport-btn" title="Previous">&#9664;&#9664;</button>
+        <button data-action="play" class="transport-btn play-btn" title="Play/Pause">&#9658;</button>
+        <button data-action="next" class="transport-btn" title="Next">&#9654;&#9654;</button>
+      </div>
+      <div class="seek-container">
+        <span id="current-time" class="time">0:00</span>
+        <input type="range" id="seek-bar" class="seek-bar" min="0" max="100" value="0">
+        <span id="total-time" class="time">0:00</span>
+      </div>
+      <div class="volume-container">
+        <button data-action="mute" class="transport-btn mute-btn" title="Mute">&#128266;</button>
+        <input type="range" id="volume" class="volume-slider" min="0" max="100" value="80">
+      </div>
+      <div class="extra-controls">
+        <button data-action="shuffle" class="toggle-btn" title="Shuffle">Shuffle</button>
+        <button data-action="repeat" class="toggle-btn" title="Repeat One">Repeat</button>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <button data-action="demo" class="demo-btn">&#9658; Play demo track</button>
+    </div>
+
+    <div class="drop-zone" id="drop-zone">
+      <p>Drop audio files here</p>
+      <button data-action="add-files" class="add-files-btn">Add files</button>
+      <input type="file" id="file-input" multiple accept="audio/*" hidden>
+    </div>
+
+    <div class="playlist-section">
+      <h2 class="playlist-title">Playlist</h2>
+      <ol id="playlist" class="playlist"></ol>
+    </div>
+
+    <footer class="footer">
+      <p>Files never leave your device.</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
